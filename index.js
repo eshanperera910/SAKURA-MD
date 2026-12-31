@@ -225,6 +225,9 @@ async function loadPlugins() {
 }
 
 const startedSessionNumbers = new Set();
+// A 440 conflict means another WhatsApp socket owns this Linked Device session.
+// Do not enter a rapid reconnect loop; require an operator restart after resolving it.
+const conflictBlockedNumbers = new Set();
 const socketInstanceId = require("crypto").randomUUID();
 const socketLeaseTimers = new Map();
 const SOCKET_LEASE_MS = 90000;
@@ -234,6 +237,10 @@ async function startSession(sessionData) {
     if (!sessionData?.creds || sessionData.APP_ID !== MY_APP_ID) return;
 
     const userNumber = sessionData.number.split("@")[0];
+    if (conflictBlockedNumbers.has(userNumber)) {
+        console.log(`⏸️ [${userNumber}] Auto-connect paused after WhatsApp 440 conflict; resolve duplicate device connection and restart the dyno.`);
+        return;
+    }
     if (startedSessionNumbers.has(userNumber)) return;
 
     startedSessionNumbers.add(userNumber);
@@ -446,6 +453,22 @@ async function connectToWA(sessionData) {
         socketLeaseTimers.delete(userNumber);
         startedSessionNumbers.delete(userNumber);
 
+    } else if (reason === 440) {
+        // A 440 conflict is not a transient network failure. Retrying every few
+        // seconds can keep fighting the other linked-device socket indefinitely.
+        if (socketLeaseTimers.has(userNumber)) clearInterval(socketLeaseTimers.get(userNumber));
+        socketLeaseTimers.delete(userNumber);
+        await Session.updateOne({
+            number: sessionData.number,
+            APP_ID: MY_APP_ID,
+            socketOwner: socketInstanceId,
+        }, {
+            $set: { socketOwner: null, socketLeaseUntil: null },
+        });
+        conflictBlockedNumbers.add(userNumber);
+        startedSessionNumbers.delete(userNumber);
+        console.error(`🛑 [${userNumber}] WhatsApp 440 conflict detected. Auto-reconnect paused to prevent repeated connections. Disconnect the other active bot instance/device, then restart this Heroku dyno.`);
+        return;
     }
     else {
         const attempt = retryCount[userNumber];
