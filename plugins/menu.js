@@ -6,7 +6,7 @@ const config = require("../config");
 const axios = require("axios");
 const pkg = require("../package.json");
 
-const MENU_IMAGE_URL = "https://up6.cc/2026/12/179612127446481.jpg";
+const MENU_IMAGE_URL = "https://up6.cc/2026/12/179874455443061.jpeg";
 const LOCAL_MENU_IMAGE = path.join(__dirname, "..", "assets", "menu.jpg");
 const CHANNEL_JID = "120363433200245421@newsletter";
 const lastMenuMessage = new Map();
