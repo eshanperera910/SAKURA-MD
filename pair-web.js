@@ -112,6 +112,7 @@ async function startPairing(number, { Session, MY_APP_ID }, mode = "code") {
                         { $set: { number: linkedNumber, APP_ID: String(MY_APP_ID), sessionVersion } },
                         { upsert: true }
                     );
+                    mongoAuth.setSessionNumber(linkedNumber);
                     mongoAuth.claimSession(sessionVersion);
 
                     await mongoAuth.saveAll();
