@@ -31,21 +31,24 @@ const newsletterContext = {
     }
 };
 
-async function sendAliveWithNativeButtons(zanta, from, mek, image, caption, botName, prefix) {
-    // @itsliaaa/baileys builds the interactive protobuf and required WhatsApp
-    // binary nodes internally. Avoid raw relayMessage/proto construction here.
-    const nativeFlow = [
-        { text: "🧚‍♂️ PING", id: prefix + "ping" },
-        { text: "📜 MENU", id: prefix + "menu" },
-        { text: "🐥 SETTINGS", id: prefix + "settings" },
-        { text: "🎀 HELP", id: prefix + "help" }
-    ];
-
+// Use the same native WhatsApp list-message structure as the main menu.
+async function sendAliveWithList(zanta, from, mek, image, caption, botName, prefix) {
     return zanta.sendMessage(from, {
         image,
-        caption,
+        caption: caption + "\n\n🌸 Select an action from the list below.",
         footer: `© ${botName} - SAKURA-MD`,
-        nativeFlow,
+        buttons: [{
+            text: "🌸 SELECT ACTION",
+            sections: [{
+                title: "🌸 SAKURA-MD QUICK ACTIONS",
+                rows: [
+                    { header: "", title: "🧚‍♂️ PING", description: "Check bot response speed", id: prefix + "ping" },
+                    { header: "", title: "📜 MENU", description: "View all bot categories", id: prefix + "menu" },
+                    { header: "", title: "🐥 SETTINGS", description: "Open bot settings", id: prefix + "settings" },
+                    { header: "", title: "🎀 HELP", description: "Open support centre", id: prefix + "help" }
+                ]
+            }]
+        }],
         contextInfo: newsletterContext
     }, { quoted: mek });
 }
@@ -69,9 +72,7 @@ async (zanta, mek, m, { from, reply, userSettings }) => {
             .replace(/{OWNER_NUMBER}/g, config.OWNER_NUMBER)
             .replace(/{PREFIX}/g, prefix);
 
-        // Voice is optional. The old ZANTA-MD audio URL is no longer valid
-        // and returned HTTP 404 on every .alive command. Only send voice when
-        // the owner explicitly configures a working ALIVE_VOICE_URL.
+        // Voice is optional; a voice failure must never prevent the alive reply.
         const aliveVoiceUrl = process.env.ALIVE_VOICE_URL;
         if (aliveVoiceUrl) {
             try {
@@ -91,7 +92,6 @@ async (zanta, mek, m, { from, reply, userSettings }) => {
                 }, { quoted: mek });
             } catch (voiceError) {
                 console.error("[ALIVE VOICE ERROR]", voiceError.message);
-                // A voice failure must never prevent the main alive reply.
             }
         }
 
@@ -104,27 +104,24 @@ async (zanta, mek, m, { from, reply, userSettings }) => {
 
         if (isButtonsOn) {
             try {
-                return await sendAliveWithNativeButtons(
+                return await sendAliveWithList(
                     zanta, from, mek, imageToDisplay, finalMsg, botName, prefix
                 );
             } catch (buttonError) {
-                console.error("[ALIVE BUTTON FORK ERROR]", buttonError?.stack || buttonError);
+                console.error("[ALIVE LIST ERROR]", buttonError?.stack || buttonError);
             }
         }
 
-        // Always attempt the normal image response, even if buttons are disabled
-        // or native-flow is unsupported by the current WhatsApp/Baileys version.
+        // Keep the plain image reply as a fallback when list buttons are disabled
+        // or unsupported by the active WhatsApp/Baileys version.
         try {
             return await zanta.sendMessage(from, {
                 image: imageToDisplay,
-                caption: finalMsg + (isButtonsOn
-                    ? "\n\n⚠️ Buttons unavailable. Commands: " + ["ping", "menu", "settings", "help"].map(command => prefix + command).join(" | ")
-                    : ""),
+                caption: finalMsg,
                 contextInfo: newsletterContext
             }, { quoted: mek });
         } catch (imageError) {
             console.error("[ALIVE IMAGE ERROR]", imageError?.stack || imageError);
-            // Last-resort text reply means an image host/upload failure cannot silence .alive.
             return await zanta.sendMessage(from, {
                 text: finalMsg + "\n\n🌸 SAKURA-MD is online.",
                 contextInfo: newsletterContext
