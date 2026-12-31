@@ -58,6 +58,7 @@ async function startPairing(number, { Session, MY_APP_ID }, mode = "code") {
         keys: {},
         BufferJSON,
         proto,
+        deferPersistence: true,
     });
     const { state, saveCreds } = mongoAuth;
 
@@ -101,26 +102,36 @@ async function startPairing(number, { Session, MY_APP_ID }, mode = "code") {
                 job.state = "saving";
                 try {
                     await sleep(5000);
-                    // Flush before and after closing the temporary pairing socket.
-                    // The second flush catches Signal-key writes emitted during shutdown.
+                    const linkedNumber = String(state.creds?.me?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "") || number;
+                    const sessionVersion = require("crypto").randomUUID();
+
+                    // Claim this session before persisting. Older bot sockets retain
+                    // their previous token and cannot overwrite this pairing.
+                    await Session.updateOne(
+                        { number: linkedNumber },
+                        { $set: { number: linkedNumber, APP_ID: String(MY_APP_ID), sessionVersion } },
+                        { upsert: true }
+                    );
+                    mongoAuth.claimSession(sessionVersion);
+
                     await mongoAuth.saveAll();
                     try { sock.end(undefined); } catch (e) {}
                     await sleep(750);
                     await mongoAuth.saveAll();
 
-                    const linkedNumber = String(state.creds?.me?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "") || number;
                     const savedKeys = await mongoAuth.getKeys();
                     const keyTypes = Object.keys(savedKeys);
                     const keyCount = keyTypes.reduce((total, type) => total + Object.keys(savedKeys[type] || {}).length, 0);
 
-                    await Session.findOneAndUpdate(
-                        { number: linkedNumber },
-                        { number: linkedNumber, creds: JSON.parse(JSON.stringify(state.creds, BufferJSON.replacer)), keys: savedKeys, APP_ID: MY_APP_ID },
-                        { upsert: true, new: true, setDefaultsOnInsert: true }
+                    const finalSave = await Session.updateOne(
+                        { number: linkedNumber, APP_ID: String(MY_APP_ID), sessionVersion },
+                        { $set: { creds: JSON.parse(JSON.stringify(state.creds, BufferJSON.replacer)), keys: savedKeys } },
+                        { upsert: false }
                     );
+                    if (finalSave.matchedCount === 0) throw new Error("Session ownership changed before final save.");
 
-                    // Confirm the same session document the bot will load is present.
-                    const persisted = await Session.findOne({ number: linkedNumber, APP_ID: MY_APP_ID }).lean();
+                    // Verify the exact session document owned by this pairing.
+                    const persisted = await Session.findOne({ number: linkedNumber, APP_ID: MY_APP_ID, sessionVersion }).lean();
                     if (!persisted?.creds) throw new Error("Session verification failed: credentials were not found after saving.");
                     const persistedKeyTypes = Object.keys(persisted.keys || {});
                     const persistedKeyCount = persistedKeyTypes.reduce((total, type) => total + Object.keys(persisted.keys[type] || {}).length, 0);
