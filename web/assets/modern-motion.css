@@ -1,0 +1,21 @@
+/* SAKURA-MD modern motion layer — additive, keeps existing layouts and features */
+:root{--motion-pink:#f18ab8;--motion-violet:#a88cff;--motion-glow:rgba(241,138,184,.16)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{isolation:isolate}
+body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(ellipse at 15% 20%,rgba(241,138,184,.09),transparent 34%),radial-gradient(ellipse at 82% 38%,rgba(168,140,255,.1),transparent 32%),radial-gradient(ellipse at 55% 95%,rgba(108,190,202,.06),transparent 35%);animation:sakuraAura 18s ease-in-out infinite alternate}
+@keyframes sakuraAura{to{transform:translate3d(2.5%,-1.5%,0) scale(1.04)}}
+a,button,[role=button]{-webkit-tap-highlight-color:transparent}
+button,a,.card,.panel,.stat-card,.step-card,.connect-card,.detail,.chart-panel{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease,background-color .28s ease}
+button:hover,.button:hover{transform:translateY(-2px)}
+:where(.card,.panel,.stat-card,.step-card,.connect-card,.detail,.chart-panel,.feature-card){position:relative}
+:where(.card,.panel,.stat-card,.step-card,.connect-card,.detail,.chart-panel,.feature-card):hover{border-color:rgba(241,138,184,.34)!important;box-shadow:0 18px 48px rgba(0,0,0,.16),0 0 28px rgba(168,140,255,.055)}
+:where(input,select,textarea):focus{outline:none;box-shadow:0 0 0 3px rgba(241,138,184,.13)!important}
+.motion-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-reveal.motion-in{opacity:1;transform:translateY(0)}
+.motion-stagger>*{transition-delay:calc(var(--motion-i,0)*65ms)}
+.motion-topline{position:relative;overflow:hidden}
+.motion-topline:before{content:"";position:absolute;z-index:0;top:0;left:-80%;width:55%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sakuraSweep 6s ease-in-out infinite;pointer-events:none}
+@keyframes sakuraSweep{0%,55%{left:-80%}100%{left:140%}}
+.brand-mark,.logo,.avatar{filter:drop-shadow(0 0 10px rgba(241,138,184,.12))}
+::selection{background:rgba(241,138,184,.3);color:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-reveal{opacity:1;transform:none}}
