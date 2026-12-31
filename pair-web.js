@@ -101,19 +101,33 @@ async function startPairing(number, { Session, MY_APP_ID }, mode = "code") {
                 job.state = "saving";
                 try {
                     await sleep(5000);
+                    // Flush before and after closing the temporary pairing socket.
+                    // The second flush catches Signal-key writes emitted during shutdown.
                     await mongoAuth.saveAll();
                     try { sock.end(undefined); } catch (e) {}
-                    await sleep(500);
+                    await sleep(750);
+                    await mongoAuth.saveAll();
 
                     const linkedNumber = String(state.creds?.me?.id || "").split("@")[0].split(":")[0].replace(/\D/g, "") || number;
                     const savedKeys = await mongoAuth.getKeys();
+                    const keyTypes = Object.keys(savedKeys);
+                    const keyCount = keyTypes.reduce((total, type) => total + Object.keys(savedKeys[type] || {}).length, 0);
 
                     await Session.findOneAndUpdate(
                         { number: linkedNumber },
                         { number: linkedNumber, creds: JSON.parse(JSON.stringify(state.creds, BufferJSON.replacer)), keys: savedKeys, APP_ID: MY_APP_ID },
                         { upsert: true, new: true, setDefaultsOnInsert: true }
                     );
-                    console.log(`🔗 [PAIR-WEB] ${linkedNumber} linked and saved (APP_ID ${MY_APP_ID}).`);
+
+                    // Confirm the same session document the bot will load is present.
+                    const persisted = await Session.findOne({ number: linkedNumber, APP_ID: MY_APP_ID }).lean();
+                    if (!persisted?.creds) throw new Error("Session verification failed: credentials were not found after saving.");
+                    const persistedKeyTypes = Object.keys(persisted.keys || {});
+                    const persistedKeyCount = persistedKeyTypes.reduce((total, type) => total + Object.keys(persisted.keys[type] || {}).length, 0);
+                    console.log(`🔗 [PAIR-WEB] ${linkedNumber} saved and verified (APP_ID ${MY_APP_ID}); Signal keys: ${persistedKeyCount} across ${persistedKeyTypes.join(", ") || "no key types"}.`);
+                    if (keyCount !== persistedKeyCount) {
+                        console.warn(`⚠️ [PAIR-WEB] Key count changed during save for ${linkedNumber}: ${keyCount} -> ${persistedKeyCount}.`);
+                    }
                     job.saving = false;
                     finish("linked", "Linked successfully!");
                 } catch (e) {
