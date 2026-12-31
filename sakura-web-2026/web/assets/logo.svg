@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SAKURA-MD logo">
+<defs>
+ <radialGradient id="bg"><stop offset="0" stop-color="#10264a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12d9ff"/><stop offset=".52" stop-color="#8b5cff"/><stop offset="1" stop-color="#ff35b9"/></linearGradient>
+ <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4ff"/><stop offset=".48" stop-color="#ff77d5"/><stop offset="1" stop-color="#d72b9f"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="256" cy="256" r="245" fill="url(#bg)" stroke="url(#ring)" stroke-width="12"/>
+<circle cx="256" cy="256" r="224" fill="none" stroke="#25cfff" stroke-opacity=".6" stroke-width="3"/>
+<circle cx="256" cy="256" r="205" fill="none" stroke="#ff55c9" stroke-opacity=".45" stroke-dasharray="8 12" stroke-width="3"/>
+<g filter="url(#glow)" transform="translate(256 204)">
+ <g fill="url(#petal)" stroke="#ffd9f6" stroke-width="3">
+  <ellipse cy="-55" rx="32" ry="63"/>
+  <ellipse cy="-55" rx="32" ry="63" transform="rotate(72)"/>
+  <ellipse cy="-55" rx="32" ry="63" transform="rotate(144)"/>
+  <ellipse cy="-55" rx="32" ry="63" transform="rotate(216)"/>
+  <ellipse cy="-55" rx="32" ry="63" transform="rotate(288)"/>
+ </g>
+ <circle r="18" fill="#fff2fb" stroke="#ff4fbd" stroke-width="7"/>
+ <circle r="6" fill="#ff39b5"/>
+</g>
+<g fill="#ff9be2" opacity=".9"><circle cx="102" cy="150" r="5"/><circle cx="410" cy="154" r="5"/><circle cx="96" cy="314" r="4"/><circle cx="416" cy="318" r="4"/></g>
+<text x="256" y="354" fill="#f7fbff" font-family="Arial,sans-serif" font-size="54" font-weight="800" text-anchor="middle" letter-spacing="1">SAKURA<tspan fill="#ff5bc7">-MD</tspan></text>
+<path d="M105 379H407" stroke="url(#ring)" stroke-width="4" stroke-linecap="round"/>
+<text x="256" y="414" fill="#9beaff" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="7">WHATSAPP BOT</text>
+</svg>

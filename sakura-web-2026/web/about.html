@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090812">
+<meta name="description" content="Meet the creator of SAKURA-MD and learn about the WhatsApp automation project.">
+<title>About | SAKURA-MD</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{color-scheme:dark;--bg:#090812;--panel:#151223;--text:#f8f5ff;--muted:#aaa4bd;--pink:#f18ab8;--purple:#a88cff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"Instrument Sans",sans-serif}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:470px;height:470px;border-radius:50%;filter:blur(115px);opacity:.15;pointer-events:none}
+body:before{top:60px;left:-220px;background:#a34b9c}
+body:after{right:-220px;top:340px;background:#6751c9}
+a{color:inherit;text-decoration:none}
+.topbar,main,.footer{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:11px;font:700 18px "Bricolage Grotesque",sans-serif;letter-spacing:.06em}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(241,138,184,.5);border-radius:12px;color:var(--pink);background:rgba(241,138,184,.09);font-size:22px}
+.brand-light{color:#b8b1ca;font-weight:500}
+.nav-right{display:flex;align-items:center;gap:20px}
+.menu{display:flex;align-items:center;gap:25px;color:#c9c3d6;font-size:12px}
+.menu a:hover,.menu a.active{color:var(--pink)}
+.home-link{border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:#c9c3d6;font-size:12px}
+main{padding:72px 0 84px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:.2em}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--pink)}
+h1,h2,h3,p{margin-top:0}
+h1{margin:18px 0 12px;font:700 clamp(42px,6vw,62px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em}
+h1 span{color:#c6a9ff}
+.intro{max-width:650px;color:var(--muted);font-size:15px;line-height:1.85}
+.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;align-items:stretch;margin-top:42px}
+.profile-card,.info-card,.credit-card{border:1px solid rgba(198,169,255,.18);border-radius:22px;background:linear-gradient(145deg,rgba(31,25,48,.94),rgba(17,15,29,.94));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.profile-card{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.portrait-wrap{width:min(100%,310px);aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(241,138,184,.4);border-radius:18px;background:#211a31;box-shadow:0 16px 45px rgba(0,0,0,.3)}
+.portrait-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.owner-label{margin:22px 0 7px;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:.2em}
+.owner-name{margin:0;font:700 25px "Bricolage Grotesque",sans-serif}
+.owner-caption{margin:8px 0 0;color:var(--muted);font-size:12px}
+.info-card{padding:30px}
+.info-card h2,.credit-card h2{margin:0 0 14px;font:600 24px "Bricolage Grotesque",sans-serif;letter-spacing:-.035em}
+.info-card p{color:var(--muted);font-size:13px;line-height:1.85}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.feature{padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.feature b{display:block;margin-bottom:5px;color:#f4d1e3;font-size:12px}
+.feature span{color:#aaa4bd;font-size:11px;line-height:1.6}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.credit-card{padding:23px}
+.credit-kicker{margin-bottom:10px;color:var(--pink);font-size:9px;font-weight:700;letter-spacing:.18em}
+.credit-card h3{margin:0;font:600 18px "Bricolage Grotesque",sans-serif}
+.credit-card p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.credit-names{display:grid;gap:8px;margin-top:14px}
+.credit-names p{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);color:#f4d1e3;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.credit-card.special{border-color:rgba(198,169,255,.25)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;border-top:1px solid var(--line)}
+.footer p,.copyright{margin:0;color:#8f899f;font-size:10px}
+.footer-brand{font-size:14px}.footer-brand .brand-mark{width:29px;height:29px;border-radius:9px;font-size:18px}
+.heart{color:var(--pink)}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}.profile-card{max-width:480px;margin-inline:auto;width:100%}.portrait-wrap{width:min(100%,280px)}}
+@media(max-width:600px){.topbar,main,.footer{width:min(100% - 32px,1120px)}.topbar{height:72px}.nav-right{gap:10px}.menu{gap:13px;font-size:11px}.home-link{padding:8px 10px;font-size:10px}main{padding:54px 0 60px}.info-card{padding:23px 19px}.features,.credits{grid-template-columns:1fr}.footer{flex-wrap:wrap;padding:20px 0}.footer p{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Scroll reveal + card motion */
+.reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+.profile-card,.info-card,.credit-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.profile-card:hover,.info-card:hover,.credit-card:hover{transform:translateY(-6px);border-color:rgba(241,138,184,.42);box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 28px rgba(168,140,255,.08)}
+.feature{transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.feature:hover{transform:translateY(-4px);border-color:rgba(241,138,184,.4);background:rgba(241,138,184,.055)}
+.portrait-wrap img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.profile-card:hover .portrait-wrap img{transform:scale(1.045)}
+@media(prefers-reduced-motion:reduce){
+ .reveal{opacity:1;transform:none;transition:none;will-change:auto}
+ .profile-card,.info-card,.credit-card,.feature,.portrait-wrap img{transition:none}
+ .profile-card:hover,.info-card:hover,.credit-card:hover,.feature:hover{transform:none}
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/theme-2026.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="SAKURA-MD home"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
+  <div class="nav-right">
+    <nav class="menu" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/stats">Live Stats</a>
+      <a class="active" href="/about" aria-current="page">About</a>
+    </nav>
+    <a class="home-link" href="/">Back to Home ↗</a>
+  </div>
+</header>
+<main>
+  <div class="eyebrow">THE PEOPLE BEHIND SAKURA</div>
+  <h1>About <span>SAKURA-MD.</span></h1>
+  <p class="intro">SAKURA-MD is a multi-device WhatsApp assistant designed to make everyday communication and group management easier. It brings useful automation, configurable tools and simple connection options together in one place.</p>
+
+  <section class="about-grid">
+    <article class="profile-card">
+      <div class="portrait-wrap">
+        <img src="https://up6.cc/2026/11/179588892770591.jpeg" alt="Eshan Perera, owner of SAKURA-MD" loading="lazy">
+      </div>
+      <div class="owner-label">BOT OWNER</div>
+      <h2 class="owner-name">ESHAN PERERA</h2>
+      <p class="owner-caption">Creator &amp; Owner of SAKURA-MD</p>
+    </article>
+
+    <article class="info-card">
+      <div class="eyebrow">OUR PROJECT</div>
+      <h2>Smart tools. Simple experience.</h2>
+      <p>SAKURA-MD is built to provide a helpful WhatsApp automation experience through a clean web interface and an easy-to-use bot. Users can connect with a pairing code or QR code and access the available bot features from WhatsApp.</p>
+      <div class="features">
+        <div class="feature"><b>Multi-device connection</b><span>Connect WhatsApp using a pairing code or QR code.</span></div>
+        <div class="feature"><b>Useful automation</b><span>Tools that help simplify everyday WhatsApp tasks.</span></div>
+        <div class="feature"><b>Bot controls</b><span>Manage supported settings through the web dashboard.</span></div>
+        <div class="feature"><b>Live overview</b><span>View platform activity and bot statistics.</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="credits" aria-label="Project credits">
+    <article class="credit-card">
+      <div class="credit-kicker">POWERED BY</div>
+      <h3>Panda Holding's (Pvt) Ltd</h3>
+      <p>Technology and support behind the SAKURA-MD project.</p>
+    </article>
+    <article class="credit-card special">
+      <div class="credit-kicker">SPECIAL THANKS</div>
+      <h3>* Zanta MD Owner &amp; 𝑺𝒂𝒔𝒂 𝑫𝒆𝒗 🎀!!</h3>
+      <p>Special appreciation for the support and inspiration.</p>
+      <div class="credit-names" aria-label="Additional special thanks">
+        <p># : 𝑺!𝒓𝒊𝒎𝒂𝒕𝒉 !</p>
+        <p># : 𝑫𝒕𝒛 𝑵𝒐𝒎𝒐 !¡</p>
+        <p># : 𝑺𝒂𝒔𝒂 𝑫𝒆𝒗 🎀!!</p>
+      </div>
+    </article>
+  </section>
+</main>
+<footer class="footer">
+  <a class="brand footer-brand" href="/"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
+  <p>Made with <span class="heart">♥</span> for WhatsApp automation.</p>
+  <span class="copyright">© <span id="yr"></span> SAKURA-MD · All rights reserved</span>
+</footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+(() => {
+  const targets = document.querySelectorAll(
+    '.topbar .brand, .topbar .menu, .topbar .home-link, main > .eyebrow, main > h1, main > .intro, .profile-card, .info-card, .feature, .credit-card, .footer'
+  );
+  targets.forEach((el, i) => {
+    el.classList.add('reveal');
+    if (el.classList.contains('feature')) el.classList.add('reveal-delay-' + ((i % 3) + 1));
+  });
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+  targets.forEach(el => observer.observe(el));
+})();
+</script>
+<script src="/assets/theme-2026.js?v=1" defer></script>
+</body>
+</html>
