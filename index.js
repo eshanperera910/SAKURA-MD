@@ -142,6 +142,7 @@ const SessionSchema = new mongoose.Schema({
     creds: { type: Object, default: null },
     keys: { type: Object, default: {} },
     APP_ID: { type: String, required: true },
+    sessionVersion: { type: String, default: null },
 }, { collection: "sessions" });
 
 const Session = mongoose.models.Session || mongoose.model("Session", SessionSchema);
