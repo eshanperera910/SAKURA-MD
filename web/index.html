@@ -1,8 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14061f"><meta name="description" content="SAKURA-MD WhatsApp bot. Stay Connected, Stay Alive."><title>SAKURA-MD | WhatsApp Bot</title><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><canvas id="petals" aria-hidden="true"></canvas><header class="nav"><a class="brand" href="#home">✿ SAKURA-MD</a><button class="toggle" aria-label="Menu" aria-expanded="false">☰</button><nav><a href="#features">Features</a><a href="#menu">Menu</a><a href="#connect">Connect</a><a href="#developers">Developers</a></nav></header>
-<main><section class="hero" id="home"><div class="hero-art"><div class="hero-flower">✿</div><div class="hero-logo">SAKURA<span>-MD</span></div><div class="hero-tag">WHATSAPP BOT · JAPAN · SPRING · DIGITAL</div><div class="hero-motto">Stay Connected, Stay Alive ♡</div></div><h1>Your WhatsApp, in full bloom.</h1><p>SAKURA-MD brings tools, media commands and everyday utilities into one chat.</p><div class="actions"><a class="btn" href="#connect">Connect your bot</a><a class="btn ghost" href="#menu">See the menu</a></div></section>
-<section id="features"><h2>What it does</h2><div class="bento"><article class="big"><i>🚀</i><h3>Fast response</h3><p>Send a command and get on with your chat.</p></article><article><i>🛡️</i><h3>Secure and reliable</h3><p>Admin commands to help manage your groups.</p></article><article><i>♾️</i><h3>Many features</h3><p>Media, music, downloads, web tools and games.</p></article><article class="wide"><i>💗</i><h3>Always with you</h3><p>It lives inside WhatsApp, so there’s no extra app to open.</p></article></div></section>
-<section id="menu"><h2>Explore the menu</h2><p class="section-copy">Choose a category to preview its purpose.</p><div class="menu-layout"><div class="menu-art"><span>✿</span><strong>SAKURA-MD</strong><small>COMMAND CENTER</small><em>Stay Connected, Stay Alive</em></div><div><div class="chips" role="group" aria-label="Command categories"></div><div class="detail" aria-live="polite"><h3></h3><p></p></div></div></div></section>
-<section id="connect"><h2>Connect in three steps</h2><ol class="steps"><li><h3>Start the bot</h3><p>Open the bot website and choose the pairing page.</p></li><li><h3>Open linked devices</h3><p>In WhatsApp, open Linked devices and choose Link a device.</p></li><li><h3>Enter the code</h3><p>Follow the pairing instructions shown by the bot.</p></li></ol><div class="actions"><a class="btn" href="/pair">Open Pairing Page ↗</a><a class="btn ghost" href="/login">Dashboard Login</a></div></section>
-<section id="developers"><h2>Developed by</h2><div class="devs"><div><b>EP</b>Eshan Perera</div><div><b>KD</b>Kavinda Dhananjaya</div></div></section></main><footer>Stay Connected, Stay Alive ♡<br>© <span id="year"></span> SAKURA-MD</footer><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14061f">
+<meta name="description" content="SAKURA-MD WhatsApp bot. Stay Connected, Stay Alive.">
+<title>SAKURA-MD | WhatsApp Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="#home">✿ SAKURA-MD</a>
+  <button class="toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav><a href="#features">Features</a><a href="#menu">Menu</a><a href="#commands">Commands</a><a href="#connect">Connect</a><a href="#developers">Developers</a></nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="intro">
+      <h1>Your WhatsApp, in full bloom.</h1>
+      <p>SAKURA-MD brings tools, media commands and everyday utilities into one chat.</p>
+      <div class="actions"><a class="btn" href="/pair">Connect your bot</a><a class="btn ghost" href="#commands">Search commands</a></div>
+      <div class="themes" role="group" aria-label="Theme color"><span>Theme</span></div>
+    </div>
+    <div class="phone">
+      <div class="top"><b>✿</b><div>SAKURA-MD<small>demo preview</small></div></div>
+      <div class="chat" aria-live="polite"></div>
+      <div class="quick"></div>
+      <form class="send"><input aria-label="Type a command" placeholder="Type .menu"><button aria-label="Send">➤</button></form>
+    </div>
+  </section>
+  <div class="marquee" aria-hidden="true"><div></div></div>
+  <img class="banner" src="/assets/sakura-character.svg" width="520" height="620" alt="SAKURA-MD sakura character artwork">
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="bento">
+      <article class="big"><i>🚀</i><h3>Fast response</h3><p>Send a command and get on with your chat.</p></article>
+      <article><i>🛡️</i><h3>Secure and reliable</h3><p>Admin commands to help manage your groups.</p></article>
+      <article><i>♾️</i><h3>Many features</h3><p>Media, music, downloads, web tools and games.</p></article>
+      <article class="wide"><i>💗</i><h3>Always with you</h3><p>It lives inside WhatsApp, so there’s no extra app to open.</p></article>
+    </div>
+  </section>
+  <section id="menu" class="split">
+    <img src="/assets/sakura-character.svg" width="520" height="620" loading="lazy" alt="SAKURA-MD sakura artwork">
+    <div><h2>The menu</h2><div class="chips" role="group" aria-label="Command categories"></div><div class="detail" aria-live="polite"><h3></h3><p></p></div></div>
+  </section>
+  <section id="commands">
+    <h2>Find a command</h2>
+    <input class="search" type="search" placeholder="Search: song, sticker, group…" aria-label="Search commands">
+    <div class="cmds"></div>
+  </section>
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Do I need another app?</summary><p>No. You use the bot inside WhatsApp.</p></details>
+    <details><summary>Is the chat above the real bot?</summary><p>No. It is a preview with sample replies.</p></details>
+    <details><summary>Where do I get a pairing code?</summary><p>Open the Connect page and follow the pairing instructions.</p></details>
+  </section>
+  <section id="connect">
+    <h2>Connect in three steps</h2>
+    <ol class="steps">
+      <li><h3>Open the pairing page</h3><p>Use the button below to open the SAKURA-MD pairing page.</p><a class="btn" href="/pair">Open Pairing</a></li>
+      <li><h3>Open linked devices</h3><p>In WhatsApp: Linked devices, Link a device, then “Link with phone number instead”.</p></li>
+      <li><h3>Enter the code</h3><p>Type the pairing code, then send your first command.</p></li>
+    </ol>
+  </section>
+  <section id="developers">
+    <h2>Developed by</h2>
+    <div class="devs"><div><b>EP</b>Eshan Perera</div><div><b>KD</b>Kavinda Dhananjaya</div></div>
+    <div class="actions" id="links"></div>
+  </section>
+</main>
+<div class="dock"><a href="#home">🏠<span>Home</span></a><a href="#menu">🌸<span>Menu</span></a><a href="#commands">🔍<span>Search</span></a><a href="#connect">🔗<span>Connect</span></a></div>
+<div class="toast" role="status"></div>
+<footer>Stay Connected, Stay Alive ♡<br>© <span id="year"></span> SAKURA-MD</footer>
+<script src="/script.js"></script>
+</body>
+</html>
