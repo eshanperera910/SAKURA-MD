@@ -210,6 +210,9 @@ body:after{animation-delay:-8s}
 @keyframes petalDrift{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.55}85%{opacity:.4}100%{transform:translate3d(var(--drift,70px),110vh,0) rotate(520deg);opacity:0}}
 @media(max-width:600px){.connect-card:hover{transform:none}.petal:nth-child(n+7){display:none}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.status-dot,.hero-copy h1 span,.petal{animation:none!important}.connect-card,.server-line,.button.primary,.step-card{transition:none!important}}
+/* Keep floating petals visible above the page background without blocking controls */
+.petal-field{z-index:0}
+.topbar,main,.footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -418,6 +421,23 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
   function note(f,t,d) { const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05); }
   function play() { let i=0;const step=()=>{const t=ctx.currentTime+.05;chords[i%4].forEach((f,k)=>note(f,t+k*.12,3.6));note(chords[i%4][0]/2,t,3.8);i++;};step();timer=setInterval(step,3500); }
   btn.onclick = async () => { try { if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);} if(!on){await ctx.resume();play();on=true;btn.classList.add('on');}else{clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.2);setTimeout(()=>{master.gain.value=.5;ctx.suspend();},600);on=false;btn.classList.remove('on');} } catch(e){toast('Audio not supported');} };
+})();
+
+/* Create the floating Sakura petals (the styles above need actual elements). */
+(() => {
+  const field = document.getElementById('petalField');
+  if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const count = window.innerWidth < 600 ? 9 : 18;
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement('i');
+    petal.className = 'petal';
+    petal.style.left = (Math.random() * 100) + 'vw';
+    petal.style.setProperty('--duration', (13 + Math.random() * 12) + 's');
+    petal.style.setProperty('--delay', (-Math.random() * 24) + 's');
+    petal.style.setProperty('--drift', ((Math.random() * 180) - 90) + 'px');
+    petal.style.opacity = (0.25 + Math.random() * 0.35).toFixed(2);
+    field.appendChild(petal);
+  }
 })();
 
 /* Keep scroll reveal animations; no page-background animation */
