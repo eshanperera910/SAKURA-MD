@@ -1,0 +1,48 @@
+name: Baileys 7.1.0 compatibility
+
+on:
+  push:
+    branches:
+      - test/baileys-7.1.0
+  pull_request:
+    branches:
+      - fix/baileys-noise-buffer
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.20.2
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          find . -path ./node_modules -prune -o -name '*.js' -type f -print0 | xargs -0 -n1 node --check
+      - name: Verify Baileys 7.1.0 exports and dynamic loader
+        run: |
+          node --input-type=commonjs - <<'NODE'
+          const { loadBaileys } = require('./lib/mongo-auth-state');
+          loadBaileys().then((b) => {
+            const required = [
+              'default', 'BufferJSON', 'proto', 'initAuthCreds',
+              'DisconnectReason', 'fetchLatestBaileysVersion', 'Browsers',
+              'jidNormalizedUser', 'getContentType', 'generateForwardMessageContent',
+              'prepareWAMessageMedia', 'downloadContentFromMessage'
+            ];
+            const missing = required.filter((key) => b[key] == null);
+            if (missing.length) throw new Error('Missing Baileys exports: ' + missing.join(', '));
+            if (typeof b.BufferJSON.replacer !== 'function' || typeof b.BufferJSON.reviver !== 'function') {
+              throw new Error('BufferJSON utilities are not available');
+            }
+            if (typeof b.proto?.Message?.AppStateSyncKeyData?.create !== 'function') {
+              throw new Error('AppStateSyncKeyData.create is not available');
+            }
+            console.log('Baileys 7.1.0 dynamic import and required APIs OK');
+          }).catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE

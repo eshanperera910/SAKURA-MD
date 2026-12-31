@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 620" role="img" aria-labelledby="title desc">
+<title id="title">Sakura anime girl</title><desc id="desc">Original pastel pink-haired anime character surrounded by cherry blossoms.</desc>
+<defs>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#ffe0f1"/><stop offset=".45" stop-color="#ff80bd"/><stop offset="1" stop-color="#bd6be8"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#fff4fb"/><stop offset=".55" stop-color="#f3c8f4"/><stop offset="1" stop-color="#a77cdb"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#fff1e9"/><stop offset="1" stop-color="#f6c4d0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="260" cy="555" rx="170" ry="34" fill="#e78acb" opacity=".2" filter="url(#glow)"/>
+<g fill="#ffb6d9" opacity=".9"><path d="M73 118c-23-29 8-50 27-25 20-27 48-3 26 24 31 3 28 37-4 37-3 31-38 31-42 0-31 0-34-32-7-36z"/><path d="M423 75c-18-24 7-41 23-20 17-22 39-2 21 20 26 3 23 31-3 31-3 25-32 25-35 0-25 0-28-26-6-31z"/></g>
+<g fill="#f48fbe" opacity=".75"><circle cx="75" cy="240" r="5"/><circle cx="430" cy="210" r="7"/><circle cx="105" cy="420" r="6"/><circle cx="452" cy="390" r="5"/><circle cx="365" cy="115" r="4"/></g>
+<!-- flowing hair behind -->
+<path d="M135 257C82 160 118 57 245 43c123-13 194 67 166 197-8 40 31 106 24 180-29-28-56-68-65-115-26 99-81 151-155 174 28-66 17-115-4-155-5 70-41 126-103 158 25-94-10-146-17-225-7-2-17-1-27 7 14-34 31-63 71-83z" fill="url(#hair)" stroke="#f7b4df" stroke-width="5"/>
+<!-- body and outfit -->
+<path d="M162 383c-41 31-67 100-76 192 48 31 108 45 175 45s129-16 177-48c-12-91-39-158-81-189z" fill="url(#dress)" stroke="#fff0fb" stroke-width="6"/>
+<path d="M191 383c22 37 46 57 70 57s50-20 71-57l35 27c-22 59-57 88-106 88s-84-29-105-88z" fill="#8f65c7" opacity=".88"/>
+<path d="M202 399c-17 51-23 126-17 213m133-213c19 54 26 127 21 213" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/>
+<!-- neck -->
+<path d="M225 333h70v72c-17 24-52 24-70 0z" fill="url(#skin)"/>
+<!-- face -->
+<path d="M163 193c0-88 45-131 104-131 70 0 112 54 104 137l-15 86c-10 67-55 112-94 112-47 0-87-51-95-112z" fill="url(#skin)" stroke="#eaa6c7" stroke-width="4"/>
+<!-- fringe -->
+<path d="M146 224c-18-98 22-179 111-185 88-6 137 65 123 164-23-11-37-37-44-64-22 34-64 47-113 45-17 22-42 38-77 40z" fill="url(#hair)" stroke="#f8b9df" stroke-width="5"/>
+<path d="M181 154c31-53 79-74 134-61-31 13-51 34-61 63 39-14 64-35 79-58 11 45-4 80-37 105 2-31-5-49-17-60-28 42-66 61-114 59 17-18 25-33 28-48-18 18-37 27-57 28z" fill="#ff9aca"/>
+<path d="M166 206c-20 68-8 143 21 193-54-29-75-91-59-157 6-29 19-53 38-71zM362 191c31 69 20 151-12 204 62-36 79-112 48-180-9-21-20-37-36-50z" fill="url(#hair)"/>
+<!-- eyes -->
+<path d="M190 258q28-29 58 0-27 35-58 0zM278 258q29-29 58 0-29 35-58 0z" fill="#fff"/>
+<ellipse cx="224" cy="258" rx="12" ry="20" fill="#8b54bd"/><ellipse cx="307" cy="258" rx="12" ry="20" fill="#8b54bd"/>
+<ellipse cx="224" cy="260" rx="5" ry="12" fill="#30264f"/><ellipse cx="307" cy="260" rx="5" ry="12" fill="#30264f"/>
+<circle cx="220" cy="251" r="5" fill="#fff"/><circle cx="303" cy="251" r="5" fill="#fff"/>
+<path d="M186 247q36-25 68 1M275 248q34-26 67 0" fill="none" stroke="#6d3b70" stroke-width="7" stroke-linecap="round"/>
+<path d="M249 297q9 8 17 0" fill="none" stroke="#d88b9e" stroke-width="4" stroke-linecap="round"/>
+<path d="M231 324q28 21 55-1" fill="none" stroke="#c65e8c" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="190" cy="298" rx="22" ry="9" fill="#f39dbb" opacity=".4"/><ellipse cx="337" cy="298" rx="22" ry="9" fill="#f39dbb" opacity=".4"/>
+<!-- flower hair ornament -->
+<g transform="translate(151 149)"><circle r="10" fill="#ffdbef"/><g fill="#fff0fa" stroke="#ee9ec9" stroke-width="2"><ellipse cy="-19" rx="10" ry="17"/><ellipse cy="19" rx="10" ry="17"/><ellipse cx="-19" rx="17" ry="10"/><ellipse cx="19" rx="17" ry="10"/><ellipse cx="-14" cy="-14" rx="10" ry="15" transform="rotate(-45 -14 -14)"/><ellipse cx="14" cy="14" rx="10" ry="15" transform="rotate(-45 14 14)"/></g><circle r="8" fill="#f2b64d"/></g>
+<path d="M174 385q-30 54-55 108m227-108q34 50 61 106" fill="none" stroke="#d58ac8" stroke-width="7" stroke-linecap="round"/>
+<g fill="#ffb6d9"><path d="M92 333c-15-20 5-34 18-17 14-18 32-2 18 17 21 2 19 25-2 25-2 21-26 21-29 0-21 0-23-22-5-25z"/><path d="M405 300c-13-17 4-29 15-15 12-15 28-2 15 15 18 2 16 21-2 21-2 18-23 18-25 0-18 0-20-19-3-21z"/></g>
+<path d="M58 555q40-28 72-4m258 10q36-27 74-5" fill="none" stroke="#f5a8d0" stroke-width="4" stroke-linecap="round"/>
+</svg>

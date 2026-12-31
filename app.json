@@ -1,0 +1,42 @@
+{
+  "name": "SAKURA-MD",
+  "description": "SAKURA-MD WhatsApp bot by Eshan Perera.",
+  "logo": "https://up6.cc/2026/11/179586839328651.jpeg",
+  "keywords": [
+    "SAKURA-MD"
+  ],
+  "success_url": "/",
+  "env": {
+    "MONGO_URI": {
+      "description": "Your MongoDB connection string.",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner number with country code, e.g. 94771234567",
+      "required": true
+    },
+    "ALLOWED_NUMBERS": {
+      "description": "Optional: extra allowed numbers, comma separated.",
+      "required": false
+    },
+    "APP_ID": {
+      "description": "App ID (use 1 for a single deployment).",
+      "value": "1",
+      "required": false
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password for the /admin panel.",
+      "required": false
+    },
+    "REMOVEBG_API_KEY": {
+      "description": "remove.bg API key(s) for .removebg (comma separated).",
+      "required": false
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-24"
+}
