@@ -212,7 +212,8 @@ body:after{animation-delay:-8s}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.status-dot,.hero-copy h1 span,.petal{animation:none!important}.connect-card,.server-line,.button.primary,.step-card{transition:none!important}}
 </style>
 </head>
-<body>\n<div class="petal-field" id="petalField" aria-hidden="true"></div>
+<body>
+<div class="petal-field" id="petalField" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="SAKURA-MD home"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
   <div class="nav-right">
@@ -445,45 +446,5 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 })();
 
 </script>
-<script>
-/* Lightweight ambient petals and count-up stats */
-(() => {
-  const field=document.getElementById('petalField');
-  if(field && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(let i=0;i<12;i++){
-      const p=document.createElement('i');p.className='petal';
-      p.style.left=(Math.random()*100)+'%';
-      p.style.setProperty('--duration',(12+Math.random()*13)+'s');
-      p.style.setProperty('--delay',(-Math.random()*22)+'s');
-      p.style.setProperty('--drift',(-70+Math.random()*140)+'px');
-      p.style.transform='scale('+(0.55+Math.random()*.8)+')';
-      field.appendChild(p);
-    }
-  }
-  const ids=['sOnline','sUsers','sMsgs','sCmds'];
-  const shown=new Map();
-  const original=window.fmt;
-  window.fmt=(n)=>original(n);
-  const render=(el,target)=>{
-    const end=Number(target)||0,start=shown.get(el.id)||0;
-    if(el.dataset.animating==='1'){el.dataset.pending=String(end);return}
-    if(end===start){el.textContent=original(end);return}
-    el.dataset.animating='1';const began=performance.now(),duration=650;
-    const tick=now=>{
-      const t=Math.min(1,(now-began)/duration),ease=1-Math.pow(1-t,3);
-      el.textContent=original(Math.round(start+(end-start)*ease));
-      if(t<1)requestAnimationFrame(tick);
-      else{shown.set(el.id,end);el.dataset.animating='0';if(el.dataset.pending){const next=Number(el.dataset.pending);delete el.dataset.pending;render(el,next)}}
-    };requestAnimationFrame(tick);
-  };
-  const update=window.loadStats;
-  window.loadStats=async()=>{
-    try{
-      const s=await(await fetch('/api/stats',{cache:'no-store'})).json();
-      const vals=[s.onlineBots,s.totalSessions,s.messages,s.commandsAvailable];
-      ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)render(el,vals[i])});
-    }catch(e){}
-  };
-})();
-</script>\n</body>
+\n</body>
 </html>
