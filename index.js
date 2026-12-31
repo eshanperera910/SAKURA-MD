@@ -143,6 +143,10 @@ const SessionSchema = new mongoose.Schema({
     keys: { type: Object, default: {} },
     APP_ID: { type: String, required: true },
     sessionVersion: { type: String, default: null },
+    // A MongoDB lease prevents overlapping Heroku deploys / extra app instances
+    // from opening the same WhatsApp Linked Device session simultaneously.
+    socketOwner: { type: String, default: null },
+    socketLeaseUntil: { type: Date, default: null },
 }, { collection: "sessions" });
 
 const Session = mongoose.models.Session || mongoose.model("Session", SessionSchema);
@@ -221,6 +225,10 @@ async function loadPlugins() {
 }
 
 const startedSessionNumbers = new Set();
+const socketInstanceId = require("crypto").randomUUID();
+const socketLeaseTimers = new Map();
+const SOCKET_LEASE_MS = 90000;
+const SOCKET_LEASE_RENEW_MS = 25000;
 
 async function startSession(sessionData) {
     if (!sessionData?.creds || sessionData.APP_ID !== MY_APP_ID) return;
@@ -230,7 +238,8 @@ async function startSession(sessionData) {
 
     startedSessionNumbers.add(userNumber);
     try {
-        await connectToWA(sessionData);
+        const started = await connectToWA(sessionData);
+        if (started === false) startedSessionNumbers.delete(userNumber);
     } catch (error) {
         startedSessionNumbers.delete(userNumber);
         console.error(`❌ Failed to start session [${userNumber}]:`, error);
@@ -307,6 +316,30 @@ async function connectToWA(sessionData) {
     const { state, saveCreds } = mongoAuth;
     const { version } = await fetchLatestBaileysVersion();
 
+    // Acquire a per-WhatsApp-account distributed lease before creating a socket.
+    // A second Heroku dyno / old deployment sharing this MongoDB is denied.
+    const leaseNow = new Date();
+    const lease = await Session.findOneAndUpdate({
+        number: sessionData.number,
+        APP_ID: MY_APP_ID,
+        $or: [
+            { socketOwner: socketInstanceId },
+            { socketLeaseUntil: null },
+            { socketLeaseUntil: { $exists: false } },
+            { socketLeaseUntil: { $lte: leaseNow } },
+        ],
+    }, {
+        $set: {
+            socketOwner: socketInstanceId,
+            socketLeaseUntil: new Date(leaseNow.getTime() + SOCKET_LEASE_MS),
+        },
+    }, { new: true }).select("_id").lean();
+
+    if (!lease) {
+        console.log(`⏭️ [${userNumber}] Socket start skipped: another app instance owns this WhatsApp session.`);
+        return false;
+    }
+
     try {
         console.log(`🔎 [${userNumber}] Auth data shape: ${JSON.stringify(authCredentialShape(state.creds))}`);
         console.log(`🔎 [${userNumber}] routingInfo shape: ${authValueShape(state.creds?.routingInfo)}`);
@@ -361,6 +394,30 @@ async function connectToWA(sessionData) {
     activeSockets.add(zanta);
     global.activeSockets.add(zanta);
 
+    // Renew ownership while this process owns the live socket. If ownership is
+    // lost, close locally rather than allowing two processes to keep the session.
+    if (socketLeaseTimers.has(userNumber)) clearInterval(socketLeaseTimers.get(userNumber));
+    const leaseTimer = setInterval(async () => {
+        try {
+            const renewed = await Session.updateOne({
+                number: sessionData.number,
+                APP_ID: MY_APP_ID,
+                socketOwner: socketInstanceId,
+            }, {
+                $set: { socketLeaseUntil: new Date(Date.now() + SOCKET_LEASE_MS) },
+            });
+            if (!renewed.matchedCount) {
+                clearInterval(leaseTimer);
+                socketLeaseTimers.delete(userNumber);
+                console.error(`🛑 [${userNumber}] Socket lease lost; closing this connection to prevent a duplicate session.`);
+                zanta.end(new Error("WhatsApp socket lease lost"));
+            }
+        } catch (error) {
+            console.error(`⚠️ [${userNumber}] Socket lease renewal failed:`, error.message);
+        }
+    }, SOCKET_LEASE_RENEW_MS);
+    socketLeaseTimers.set(userNumber, leaseTimer);
+
     zanta.ev.on("connection.update", async (update) => {
         const { connection, lastDisconnect } = update;
         if (connection === "close") {
@@ -384,7 +441,9 @@ async function connectToWA(sessionData) {
 
     if (reason === DisconnectReason.loggedOut) {
         console.log(`👤 [${userNumber}] Logged out. Deleting from DB.`);
-        await Session.deleteOne({ number: sessionData.number });
+        await Session.deleteOne({ number: sessionData.number, socketOwner: socketInstanceId });
+        if (socketLeaseTimers.has(userNumber)) clearInterval(socketLeaseTimers.get(userNumber));
+        socketLeaseTimers.delete(userNumber);
         startedSessionNumbers.delete(userNumber);
 
     }
@@ -406,7 +465,8 @@ async function connectToWA(sessionData) {
                     startedSessionNumbers.delete(userNumber);
                     return;
                 }
-                await connectToWA(latestSession);
+                const reconnected = await connectToWA(latestSession);
+                if (reconnected === false) startedSessionNumbers.delete(userNumber);
             } catch (error) {
                 startedSessionNumbers.delete(userNumber);
                 console.error(`⚠️ [${userNumber}] Reconnect failed:`, error.message);
