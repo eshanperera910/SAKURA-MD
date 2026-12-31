@@ -58,6 +58,7 @@ async function startPairing(number, { Session, MY_APP_ID }, mode = "code") {
         keys: {},
         BufferJSON,
         proto,
+        deferPersistence: true,
     });
     const { state, saveCreds } = mongoAuth;
 
