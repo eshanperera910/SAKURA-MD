@@ -228,6 +228,11 @@ const startedSessionNumbers = new Set();
 // A 440 conflict means another WhatsApp socket owns this Linked Device session.
 // Do not enter a rapid reconnect loop; require an operator restart after resolving it.
 const conflictBlockedNumbers = new Set();
+// Back off when another process owns the MongoDB socket lease. The session
+// monitor polls every 15 seconds, but lease contention should not trigger
+// repeated connection attempts at that frequency.
+const leaseRetryAfter = new Map();
+const LEASE_CONTENTION_RETRY_MS = 90000;
 const socketInstanceId = require("crypto").randomUUID();
 const socketLeaseTimers = new Map();
 const SOCKET_LEASE_MS = 90000;
@@ -238,15 +243,21 @@ async function startSession(sessionData) {
 
     const userNumber = sessionData.number.split("@")[0];
     if (conflictBlockedNumbers.has(userNumber)) {
-        console.log(`⏸️ [${userNumber}] Auto-connect paused after WhatsApp 440 conflict; resolve duplicate device connection and restart the dyno.`);
         return;
     }
     if (startedSessionNumbers.has(userNumber)) return;
+    const retryAt = leaseRetryAfter.get(userNumber) || 0;
+    if (Date.now() < retryAt) return;
 
     startedSessionNumbers.add(userNumber);
     try {
         const started = await connectToWA(sessionData);
-        if (started === false) startedSessionNumbers.delete(userNumber);
+        if (started === false) {
+            startedSessionNumbers.delete(userNumber);
+            leaseRetryAfter.set(userNumber, Date.now() + LEASE_CONTENTION_RETRY_MS);
+        } else {
+            leaseRetryAfter.delete(userNumber);
+        }
     } catch (error) {
         startedSessionNumbers.delete(userNumber);
         console.error(`❌ Failed to start session [${userNumber}]:`, error);
@@ -282,8 +293,9 @@ async function startSystem() {
             }).lean();
 
             for (const sessionData of sessions) {
-                if (!startedSessionNumbers.has(sessionData.number.split("@")[0])) {
-                    console.log(`♻️ New session detected for [${sessionData.number.split("@")[0]}]. Connecting...`);
+                const number = sessionData.number.split("@")[0];
+                if (!startedSessionNumbers.has(number) && Date.now() >= (leaseRetryAfter.get(number) || 0)) {
+                    console.log(`♻️ Session available for [${number}]. Checking socket ownership...`);
                     startSession(sessionData);
                 }
             }
