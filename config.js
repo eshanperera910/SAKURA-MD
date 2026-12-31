@@ -8,7 +8,7 @@ function convertToBool(text, fault = 'true') {
 module.exports = {
     OWNER_NUMBER: process.env.OWNER_NUMBER || "Eshan Perera",
 
-    MONGO_URI: process.env.MONGO_URI || "",
+    MONGO_URI: process.env.MONGO_URI || "mongodb+srv://hecokat596_db_user:tkL8v3ZV196HtCyX@cluster0.07rjdvl.mongodb.net",
 
     ALLOWED_NUMBERS: (process.env.ALLOWED_NUMBERS || process.env.OWNER_NUMBER || "94711858700")
         .split(",").map(n => n.replace(/[^\d]/g, "")).filter(Boolean),
