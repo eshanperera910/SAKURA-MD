@@ -181,9 +181,39 @@ h1 span{color:#c6a9ff}
   .drawer-version{padding:5px 8px;border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#77839a;font-size:9px}
   body.drawer-open{overflow:hidden}
 }
+
+/* Modern live motion layer */
+body{isolation:isolate}
+body:before,body:after{animation:ambientDrift 16s ease-in-out infinite alternate}
+body:after{animation-delay:-8s}
+@keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(65px,45px,0) scale(1.12)}}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(9,8,18,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.status-pill{transition:border-color .25s,background .25s}
+.status-pill:hover{border-color:#70dda577;background:#70dda50b}
+.status-dot{animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 #70dda555,0 0 12px #70dda5}50%{box-shadow:0 0 0 7px #70dda500,0 0 18px #70dda5}}
+.connect-card{transform:perspective(1000px) rotateY(0);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.connect-card:hover{transform:perspective(1000px) rotateY(-1.2deg) translateY(-5px);border-color:#c6a9ff66;box-shadow:0 32px 100px #0008,0 0 65px #a88cff18}
+.server-line{transition:transform .25s,border-color .25s,background .25s}
+.server-line:hover{transform:translateX(5px);border-color:#c6a9ff55;background:#a88cff0b}
+.button.primary{background-size:180% 100%;background-position:0 50%;transition:background-position .5s,transform .2s,filter .2s}
+.button.primary:hover{background-position:100% 50%}
+.stat-card .value{font-variant-numeric:tabular-nums;text-shadow:0 0 22px #e8b2d022}
+.stat-card{background:linear-gradient(145deg,#ffffff08,#ffffff02)}
+.step-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+.step-card:hover{transform:translateY(-7px) scale(1.012)}
+.hero-copy h1 span{background:linear-gradient(100deg,#c6a9ff,#f18ab8,#c6a9ff);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:headingShimmer 7s linear infinite}
+@keyframes headingShimmer{to{background-position:200% center}}
+/* Floating sakura petals */
+.petal-field{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-24px;width:9px;height:13px;border-radius:80% 15% 80% 15%;background:linear-gradient(145deg,#ffe0ed,#d978aa);opacity:0;filter:drop-shadow(0 0 5px #f18ab855);animation:petalDrift var(--duration,15s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes petalDrift{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.55}85%{opacity:.4}100%{transform:translate3d(var(--drift,70px),110vh,0) rotate(520deg);opacity:0}}
+@media(max-width:600px){.connect-card:hover{transform:none}.petal:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.status-dot,.hero-copy h1 span,.petal{animation:none!important}.connect-card,.server-line,.button.primary,.step-card{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="petal-field" id="petalField" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="/" aria-label="SAKURA-MD home"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
   <div class="nav-right">
@@ -300,13 +330,20 @@ const configReady = fetch('/api/site-config').then(r => r.json()).then(c => {
 }).catch(() => {});
 $('#yr').textContent = new Date().getFullYear();
 function fmt(n) { n = Number(n) || 0; if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\\.0$/, '') + 'M'; if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\\.0$/, '') + 'K'; return n.toLocaleString(); }
+const statValues = new Map();
+function animateStat(selector, value) {
+ const el=$(selector), end=Number(value)||0, start=statValues.get(selector)||0;
+ if(!el || end===start){if(el)el.textContent=fmt(end);return;}
+ statValues.set(selector,end); const began=performance.now(), duration=650;
+ const tick=now=>{const t=Math.min(1,(now-began)/duration), eased=1-Math.pow(1-t,3);el.textContent=fmt(Math.round(start+(end-start)*eased));if(t<1)requestAnimationFrame(tick);}; requestAnimationFrame(tick);
+}
 async function loadStats() {
   try {
     const s = await (await fetch('/api/stats', { cache: 'no-store' })).json();
-    $('#sOnline').textContent = fmt(s.onlineBots);
-    $('#sUsers').textContent = fmt(s.totalSessions);
-    $('#sMsgs').textContent = fmt(s.messages);
-    $('#sCmds').textContent = fmt(s.commandsAvailable);
+    animateStat('#sOnline', s.onlineBots);
+    animateStat('#sUsers', s.totalSessions);
+    animateStat('#sMsgs', s.messages);
+    animateStat('#sCmds', s.commandsAvailable);
   } catch (e) {}
 }
 loadStats(); setInterval(loadStats, 15000);
@@ -409,5 +446,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 })();
 
 </script>
+
 </body>
 </html>
