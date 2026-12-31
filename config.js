@@ -18,7 +18,7 @@ module.exports = {
     DEFAULT_PREFIX: process.env.DEFAULT_PREFIX || ".",
 
     ALIVE_IMG: process.env.ALIVE_IMG || "https://up6.cc/2026/12/17987445139931.jpeg",
-    MENU_IMG: process.env.MENU_IMG || "https://up6.cc/2026/12/179874141438331.jpeg",
+    MENU_IMG: process.env.MENU_IMG || "https://up6.cc/2026/12/179874455443061.jpeg",
 
     AUTO_READ: process.env.AUTO_READ || "false",
     AUTO_TYPING: process.env.AUTO_TYPING || "false",
