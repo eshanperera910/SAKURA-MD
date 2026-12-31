@@ -299,6 +299,7 @@ async function connectToWA(sessionData) {
         appId: MY_APP_ID,
         creds: restoredCreds,
         keys: sessionData.keys || {},
+        sessionVersion: sessionData.sessionVersion || null,
         BufferJSON,
         proto,
     });
