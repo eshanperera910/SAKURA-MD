@@ -4,16 +4,12 @@ function getAliveMessage() {
     const time = now.toLocaleTimeString('en-GB', { hour12: false });
 
     return `〔 💗 𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 💗 〕
-    
-   ✦ *${'{BOT_NAME}'} 𝐈𝐒 𝐎𝐍𝐋𝐈𝐍𝐄* ✦
-
-╰━━━━━━━━━━━━━━╯
 
 ╭━━〔 🌸 𝐇𝐄𝐋𝐋𝐎 〕━━╮
 │
 │  💞 Hey... I'm *${'{BOT_NAME}'}* 
-│  ✨ Your lovely WhatsApp Assistant
-│  🦋 Always active & ready to help!
+│  ✨ Your lovely Assistant
+│  🦋 Always active!
 │
 ╰━━━━━━━━━━━━╯
 
