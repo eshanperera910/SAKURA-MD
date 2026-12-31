@@ -146,6 +146,9 @@ module.exports = function mountPairWeb(app, ctx) {
     app.set("trust proxy", 1);
 
     app.use("/assets", require("express").static(path.join(__dirname, "web", "assets"), { maxAge: "7d" }));
+    // Serve the homepage stylesheet and script from the web directory.
+    app.get("/style.css", (req, res) => res.sendFile(path.join(__dirname, "web", "style.css")));
+    app.get("/script.js", (req, res) => res.sendFile(path.join(__dirname, "web", "script.js")));
     app.get("/", (req, res) => res.sendFile(path.join(__dirname, "web", "index.html")));
     app.get("/pair", (req, res) => res.sendFile(path.join(__dirname, "web", "pair.html")));
     app.get("/about", (req, res) => res.sendFile(path.join(__dirname, "web", "about.html")));
