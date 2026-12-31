@@ -8,17 +8,18 @@
 <title>Live Status | SAKURA-MD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#090812;--panel:#151223;--text:#f8f5ff;--muted:#aaa4bd;--pink:#f18ab8;--purple:#a88cff;--line:rgba(255,255,255,.1);--green:#69d6a5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"Instrument Sans",sans-serif}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
 body:before,body:after{content:"";position:fixed;z-index:-1;width:470px;height:470px;border-radius:50%;filter:blur(115px);opacity:.15;pointer-events:none}
 body:before{top:60px;left:-220px;background:#a34b9c}body:after{right:-220px;top:340px;background:#6751c9}
 a{color:inherit;text-decoration:none}
 .topbar,main,.footer{width:min(1120px,calc(100% - 48px));margin-inline:auto}
 .topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:inline-flex;align-items:center;gap:11px;font:700 18px "Bricolage Grotesque",sans-serif;letter-spacing:.06em}
+.brand{display:inline-flex;align-items:center;gap:11px;font:700 18px "Space Grotesk",sans-serif;letter-spacing:.06em}
 .brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(241,138,184,.5);border-radius:12px;color:var(--pink);background:rgba(241,138,184,.09);font-size:22px}
 .brand-light{color:#b8b1ca;font-weight:500}
 .nav-right{display:flex;align-items:center;gap:20px}.menu{display:flex;align-items:center;gap:25px;color:#c9c3d6;font-size:12px}
@@ -27,28 +28,28 @@ a{color:inherit;text-decoration:none}
 main{padding:68px 0 82px}
 .eyebrow{display:flex;align-items:center;gap:9px;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:.2em}
 .eyebrow:before{content:"";width:22px;height:1px;background:var(--pink)}
-h1,h2,h3,p{margin-top:0}h1{margin:18px 0 12px;font:700 clamp(40px,6vw,60px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em}
+h1,h2,h3,p{margin-top:0}h1{margin:18px 0 12px;font:700 clamp(40px,6vw,60px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.06em}
 h1 span{color:#c6a9ff}.intro{max-width:650px;color:var(--muted);font-size:14px;line-height:1.85}
 .status-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:32px 0 20px;padding:20px 22px;border:1px solid rgba(105,214,165,.22);border-radius:18px;background:linear-gradient(110deg,rgba(105,214,165,.08),rgba(21,18,35,.9) 55%)}
 .status-left{display:flex;align-items:center;gap:14px}.status-light{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(105,214,165,.1),0 0 18px rgba(105,214,165,.6)}
 .status-light.offline{background:#f07d91;box-shadow:0 0 0 6px rgba(240,125,145,.1),0 0 18px rgba(240,125,145,.5)}
-.status-title{font:600 17px "Bricolage Grotesque",sans-serif;margin:0 0 4px}.status-desc{color:var(--muted);font-size:12px;margin:0}
+.status-title{font:600 17px "Space Grotesk",sans-serif;margin:0 0 4px}.status-desc{color:var(--muted);font-size:12px;margin:0}
 .status-meta{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px;text-align:right}
-.refresh{border:1px solid rgba(241,138,184,.3);border-radius:99px;padding:10px 15px;background:rgba(241,138,184,.08);color:#f3c6dc;font:600 12px "Instrument Sans",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.refresh{border:1px solid rgba(241,138,184,.3);border-radius:99px;padding:10px 15px;background:rgba(241,138,184,.08);color:#f3c6dc;font:600 12px "DM Sans",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
 .refresh:hover{background:rgba(241,138,184,.16);transform:translateY(-2px)}.refresh:disabled{opacity:.6;cursor:wait}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 15px}
-.section-heading h2{font:600 19px "Bricolage Grotesque",sans-serif;margin:0}.section-heading p{font-size:11px;color:var(--muted);margin:0}
+.section-heading h2{font:600 19px "Space Grotesk",sans-serif;margin:0}.section-heading p{font-size:11px;color:var(--muted);margin:0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{position:relative;overflow:hidden;padding:23px 21px;border:1px solid rgba(198,169,255,.16);border-radius:18px;background:linear-gradient(145deg,rgba(31,25,48,.9),rgba(17,15,29,.96));box-shadow:0 18px 55px rgba(0,0,0,.18);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
 .card:after{content:"";position:absolute;right:-35px;top:-45px;width:105px;height:105px;border-radius:50%;background:rgba(168,140,255,.07);filter:blur(12px)}
 .card:hover{transform:translateY(-5px);border-color:rgba(241,138,184,.4);box-shadow:0 25px 65px rgba(0,0,0,.28)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
 .card-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:11px;color:#e8b7d0;background:rgba(241,138,184,.07);font-size:16px}
-.card-value{display:block;margin:20px 0 5px;font:700 clamp(28px,4vw,36px) "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;color:#f4d6e5;overflow-wrap:anywhere}
+.card-value{display:block;margin:20px 0 5px;font:700 clamp(28px,4vw,36px) "Space Grotesk",sans-serif;letter-spacing:-.04em;color:#f4d6e5;overflow-wrap:anywhere}
 .card-note{margin:0;color:var(--muted);font-size:11px}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .detail{padding:20px 21px;border:1px solid var(--line);border-radius:16px;background:rgba(21,18,35,.75)}
-.detail-label{color:var(--muted);font-size:11px}.detail-value{margin:8px 0 0;font:600 17px "Bricolage Grotesque",sans-serif}
+.detail-label{color:var(--muted);font-size:11px}.detail-value{margin:8px 0 0;font:600 17px "Space Grotesk",sans-serif}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;border-top:1px solid var(--line)}
 .footer p,.copyright{margin:0;color:#8f899f;font-size:10px}.footer-brand{font-size:14px}.footer-brand .brand-mark{width:29px;height:29px;border-radius:9px;font-size:18px}.heart{color:var(--pink)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
@@ -61,7 +62,7 @@ h1 span{color:#c6a9ff}.intro{max-width:650px;color:var(--muted);font-size:14px;l
 .chart-panel{margin-top:15px;padding:25px;border:1px solid rgba(198,169,255,.18);border-radius:20px;background:linear-gradient(145deg,rgba(31,25,48,.92),rgba(17,15,29,.96));box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden}
 .chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
 .chart-kicker{color:var(--pink);font-size:9px;font-weight:700;letter-spacing:.18em}
-.chart-heading h3{margin:6px 0 0;font:600 20px "Bricolage Grotesque",sans-serif}
+.chart-heading h3{margin:6px 0 0;font:600 20px "Space Grotesk",sans-serif}
 .chart-live{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(105,214,165,.2);border-radius:99px;color:var(--green);font-size:9px;font-weight:700;letter-spacing:.12em}
 .chart-live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:livePulse 1.5s infinite}
 @keyframes livePulse{50%{opacity:.35;transform:scale(.72)}}
@@ -79,8 +80,6 @@ h1 span{color:#c6a9ff}.intro{max-width:650px;color:var(--muted);font-size:14px;l
 @media(prefers-reduced-motion:reduce){.bar-fill{transition:none}.chart-live i{animation:none}.card.updated{animation:none}}
 
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/theme-2026.css?v=1">
 </head>
 <body>
 <header class="topbar">
@@ -227,6 +226,5 @@ revealOnScroll();
 loadStats();
 setInterval(loadStats,10000);
 </script>
-<script src="/assets/theme-2026.js?v=1" defer></script>
 </body>
 </html>
