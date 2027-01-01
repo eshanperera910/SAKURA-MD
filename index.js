@@ -646,7 +646,7 @@ async function connectToWA(sessionData) {
                 const header = `🛡️ *ＳＡＫＵＲＡ-ＭＤ* 🛡️`;
                 const footerContext = {
                     forwardingScore: 999, isForwarded: true,
-                    forwardedNewsletterMessageInfo: { newsletterJid: "120363415425599923@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 }
+                    forwardedNewsletterMessageInfo: { newsletterJid: "120363433200245421@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 }
                 };
 
                 const targetChat = userSettings.antidelete === "2" ? jidNormalizedUser(zanta.user.id) : from;
@@ -805,7 +805,7 @@ async function connectToWA(sessionData) {
 
         if (userSettings.workType === "private" && !isOwner) {
             if (isCmd) {
-                await zanta.sendMessage(from, { text: `⚠️ *PRIVATE MODE ACTIVATED*`, contextInfo: { forwardingScore: 999, isForwarded: true, forwardedNewsletterMessageInfo: { newsletterJid: "120363415425599923@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 } } }, { quoted: mek });
+                await zanta.sendMessage(from, { text: `⚠️ *PRIVATE MODE ACTIVATED*`, contextInfo: { forwardingScore: 999, isForwarded: true, forwardedNewsletterMessageInfo: { newsletterJid: "120363433200245421@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 } } }, { quoted: mek });
             }
             return;
         }
@@ -834,7 +834,7 @@ async function connectToWA(sessionData) {
                     if (isBotAdmin) {
                         const footerContext = {
                             forwardingScore: 999, isForwarded: true,
-                            forwardedNewsletterMessageInfo: { newsletterJid: "120363415425599923@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 }
+                            forwardedNewsletterMessageInfo: { newsletterJid: "120363433200245421@newsletter", newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🧚‍♂️💗", serverMessageId: 100 }
                         };
 
                         if (userSettings.badWords === "true" && ["ponnaya", "hukana", "pakaya", "kari", "hutto", "ponna", "huththa", "huththo", "ponnayo", "kariyo", "pky", "vesi", "huka", "paka"].some(word => text.includes(word))) {
