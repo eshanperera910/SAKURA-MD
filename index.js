@@ -547,7 +547,16 @@ async function connectToWA(sessionData) {
 > © Pᴀɴᴅᴀ Hᴏʟᴅɪɴɢ'ꜱ (  Pᴠᴛ )  Lᴛᴅ`;
                 await zanta.sendMessage(decodeJid(zanta.user.id), {
                     image: { url: "https://up6.cc/2027/01/179881169896291.jpeg" },
-                    caption: connectionMessage
+                    caption: connectionMessage,
+                    contextInfo: {
+                        forwardingScore: 999,
+                        isForwarded: true,
+                        forwardedNewsletterMessageInfo: {
+                            newsletterJid: "120363433200245421@newsletter",
+                            newsletterName: "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃 🌸💗",
+                            serverMessageId: 100
+                        }
+                    }
                 });
             }
 
