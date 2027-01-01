@@ -48,7 +48,7 @@ module.exports = function mountAdmin(app, ctx) {
     const publicStats = async () => {
         const totals = await extras.getTotals();
         return {
-            name: botName || "WhatsApp Bot",
+            name: "KAVIYA-MD",
             totalSessions: await sessionCount(),
             onlineBots: liveSockets().length,
             uptimeSec: Math.floor(process.uptime()),
