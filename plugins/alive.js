@@ -3,7 +3,7 @@ const config = require('../config');
 const aliveMsg = require('./aliveMsg');
 const axios = require('axios');
 
-const CHANNEL_JID = "120363415425599923@newsletter";
+const CHANNEL_JID = "120363433200245421@newsletter";
 
 let cachedAliveImage = null;
 
