@@ -35,13 +35,13 @@ h1,h2,h3,p{margin-top:0}
 h1{margin:18px 0 12px;font:700 clamp(42px,6vw,62px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.06em}
 h1 span{color:#c6a9ff}
 .intro{max-width:650px;color:var(--muted);font-size:15px;line-height:1.85}
-.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;align-items:stretch;margin-top:42px}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:42px}
 .profile-card,.info-card,.credit-card{border:1px solid rgba(198,169,255,.18);border-radius:22px;background:linear-gradient(145deg,rgba(31,25,48,.94),rgba(17,15,29,.94));box-shadow:0 22px 70px rgba(0,0,0,.22)}
-.profile-card{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.portrait-wrap{width:min(100%,310px);aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(241,138,184,.4);border-radius:18px;background:#211a31;box-shadow:0 16px 45px rgba(0,0,0,.3)}
-.portrait-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.profile-card{min-height:290px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.portrait-wrap{width:112px;height:112px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(241,138,184,.5);border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(241,138,184,.28),rgba(168,140,255,.18) 58%,#211a31);box-shadow:0 12px 35px rgba(0,0,0,.28),0 0 28px rgba(241,138,184,.1);color:#ffe0ef;font:700 35px "Space Grotesk",sans-serif;letter-spacing:-.06em}
+.owner-initials{display:block}
 .owner-label{margin:22px 0 7px;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:.2em}
-.owner-name{margin:0;font:700 25px "Space Grotesk",sans-serif}
+.owner-name{margin:0;font:700 clamp(21px,3vw,25px) "Space Grotesk",sans-serif}
 .owner-caption{margin:8px 0 0;color:var(--muted);font-size:12px}
 .info-card{padding:30px}
 .info-card h2,.credit-card h2{margin:0 0 14px;font:600 24px "Space Grotesk",sans-serif;letter-spacing:-.035em}
@@ -62,7 +62,7 @@ h1 span{color:#c6a9ff}
 .footer p,.copyright{margin:0;color:#8f899f;font-size:10px}
 .footer-brand{font-size:14px}.footer-brand .brand-mark{width:29px;height:29px;border-radius:9px;font-size:18px}
 .heart{color:var(--pink)}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr}.profile-card{max-width:480px;margin-inline:auto;width:100%}.portrait-wrap{width:min(100%,280px)}}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}.profile-card{max-width:480px;margin-inline:auto;width:100%}}
 @media(max-width:600px){.topbar,main,.footer{width:min(100% - 32px,1120px)}.topbar{height:72px}.nav-right{gap:10px}.menu{gap:13px;font-size:11px}.home-link{padding:8px 10px;font-size:10px}main{padding:54px 0 60px}.info-card{padding:23px 19px}.features,.credits{grid-template-columns:1fr}.footer{flex-wrap:wrap;padding:20px 0}.footer p{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -75,7 +75,7 @@ h1 span{color:#c6a9ff}
 .feature{transition:transform .28s ease,border-color .28s ease,background .28s ease}
 .feature:hover{transform:translateY(-4px);border-color:rgba(241,138,184,.4);background:rgba(241,138,184,.055)}
 .portrait-wrap img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-.profile-card:hover .portrait-wrap img{transform:scale(1.045)}
+.profile-card:hover .portrait-wrap{transform:scale(1.045)}
 @media(prefers-reduced-motion:reduce){
  .reveal{opacity:1;transform:none;transition:none;will-change:auto}
  .profile-card,.info-card,.credit-card,.feature,.portrait-wrap img{transition:none}
