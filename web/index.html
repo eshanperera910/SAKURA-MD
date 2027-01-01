@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090812">
-<meta name="description" content="SAKURA-MD — a smarter WhatsApp automation platform.">
-<title>SAKURA-MD | WhatsApp Automation</title>
+<meta name="description" content="KAVIYA-MD — a smarter WhatsApp automation platform.">
+<title>KAVIYA-MD | WhatsApp Automation</title>
 <link rel="icon" href="/assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ h1 span{color:#c6a9ff}
 @media(max-width:600px){.topbar,main,.footer{width:min(100% - 32px,1120px)}.topbar{height:72px}.burger{display:block}.menu{position:absolute;top:58px;right:0;display:none;min-width:190px;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:#171323;box-shadow:0 20px 50px #0008}.menu.open{display:flex}.menu a{padding:12px;border-radius:8px}.menu a:hover{background:#ffffff0b}.status-pill{font-size:10px;padding:8px 10px}.hero{padding:57px 0 48px}h1{font-size:44px}.feature-row{gap:13px}.connect-card{padding:23px 19px}.stats-head{display:block}.stats-head p{margin-top:8px}.stats-grid{gap:10px}.stat-card{padding:17px 14px}.stat-card .value{font-size:25px}.steps-grid{grid-template-columns:1fr}.steps-section{padding-bottom:60px}.footer{flex-wrap:wrap;justify-content:space-between;padding:20px 0}.footer p{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-/* SAKURA CARD EMBLEM + SCROLL REVEALS */
+/* KAVIYA CARD EMBLEM + SCROLL REVEALS */
 .brand-mark{transition:transform .35s ease,box-shadow .35s ease}
 .brand:hover .brand-mark{transform:rotate(-12deg) scale(1.08);box-shadow:0 0 22px rgba(241,138,184,.25)}
 .sakura-emblem{position:relative;display:grid;place-items:center;width:112px;height:112px;margin:-4px auto 20px;isolation:isolate}
@@ -165,7 +165,7 @@ h1 span{color:#c6a9ff}
   .drawer-brand small{display:block;margin-top:3px;color:#7f879b;font:500 9px "DM Sans",sans-serif;letter-spacing:.1em}
   .drawer-close{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:#ffffff08;color:#b8c0d1;font-size:25px;cursor:pointer}
   .drawer-profile{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:13px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.035)}
-  .drawer-profile img{width:49px;height:49px;border:2px solid #55bce9;border-radius:50%;object-fit:cover}
+  .drawer-profile img,.drawer-avatar{display:grid;place-items:center;width:49px;height:49px;flex:none;border:2px solid #55bce9;border-radius:50%;background:linear-gradient(135deg,#15283d,#172f46);color:#8de0ff;font:700 15px "Space Grotesk",sans-serif}
   .drawer-profile span{display:grid;gap:4px}
   .drawer-profile b{font-size:13px;color:#f0f2f8}
   .drawer-profile small{font-size:9px;letter-spacing:.13em;color:#7f8ba0}
@@ -185,7 +185,7 @@ h1 span{color:#c6a9ff}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/" aria-label="SAKURA-MD home"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
+  <a class="brand" href="/" aria-label="KAVIYA-MD home"><span class="brand-mark">K</span><span>KAVIYA<span class="brand-light">-MD</span></span></a>
   <div class="nav-right">
     <span class="status-pill"><span class="status-dot"></span> WhatsApp Automation</span>
     <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-controls="menu" aria-expanded="false">☰</button>
@@ -200,12 +200,12 @@ h1 span{color:#c6a9ff}
         <i class="fall-petal p1"></i><i class="fall-petal p2"></i><i class="fall-petal p3"></i><i class="fall-petal p4"></i><i class="fall-petal p5"></i>
       </div>
       <div class="drawer-top">
-        <a class="drawer-brand" href="/"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span><small>SMART WHATSAPP BOT</small></span></a>
+        <a class="drawer-brand" href="/"><span class="brand-mark">K</span><span>KAVIYA<span class="brand-light">-MD</span><small>SMART WHATSAPP BOT</small></span></a>
         <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button>
       </div>
       <a class="drawer-profile" href="/about">
-        <img src="https://up6.cc/2026/11/179588892770591.jpeg" alt="Eshan Perera">
-        <span><b>Eshan Perera</b><small>BOT OWNER</small></span>
+        <span class="drawer-avatar" aria-label="KAVINDA DHANANJAYA">KD</span>
+        <span><b>KAVINDA DHANANJAYA</b><small>BOT OWNER</small></span>
         <i></i>
       </a>
       <div class="drawer-label">NAVIGATION</div>
@@ -215,16 +215,16 @@ h1 span{color:#c6a9ff}
       <a class="drawer-link" href="/stats"><span class="drawer-icon">⌁</span>Live Stats</a>
       <a class="drawer-link" href="/about"><span class="drawer-icon">♧</span>About</a>
       <a class="drawer-link" href="#" id="reactNav" hidden><span class="drawer-icon">♡</span>Free React</a>
-      <div class="drawer-bottom"><span>SAKURA-MD <small>SIMPLE · SMART · POWERFUL</small></span><span class="drawer-version">v1.0</span></div>
+      <div class="drawer-bottom"><span>KAVIYA-MD <small>SIMPLE · SMART · POWERFUL</small></span><span class="drawer-version">v1.0</span></div>
     </nav>
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <div class="hero-owner">Eshan Perera</div>
+      <div class="hero-owner">DEVELOPED BY KAVINDA DHANANJAYA</div>
       <div class="eyebrow">SIMPLE · SMART · POWERFUL</div>
-      <h1>Your WhatsApp.<br><span>Smarter with Sakura MD.</span></h1>
+      <h1>Your WhatsApp.<br><span>Smarter with KAVIYA MD.</span></h1>
       <p class="hero-text">A powerful multi-device WhatsApp assistant built to make everyday tasks easier. Explore smart automation, useful tools and reliable bot controls in one place.</p>
       <div class="feature-row">
         <div class="feature"><span class="feature-icon">✦</span><span>Fast &amp; Reliable</span></div>
@@ -238,25 +238,25 @@ h1 span{color:#c6a9ff}
       </div>
     </div>
     <aside class="connect-card">
-      <div class="sakura-emblem" aria-label="Sakura animated emblem">
-        <span class="emblem-kanji">桜</span>
+      <div class="sakura-emblem" aria-label="KAVIYA animated emblem">
+        <span class="emblem-kanji">K</span>
         <i class="emblem-spark one"></i><i class="emblem-spark two"></i>
       </div>
       <div class="card-heading">
-        <div><div class="card-kicker">GET STARTED</div><h2>Connect to Sakura</h2></div>
+        <div><div class="card-kicker">GET STARTED</div><h2>Connect to KAVIYA</h2></div>
         <div class="card-flower" aria-hidden="true">✿</div>
       </div>
       <p class="card-copy">Choose a server to open the secure pairing page and link your WhatsApp account in a few simple steps.</p>
       <div class="server-preview">
         <div class="server-line"><span class="server-icon">⌘</span><span><b>Quick pairing</b><small>Link with a phone number or QR code</small></span><span class="live">READY</span></div>
-        <div class="server-line"><span class="server-icon">◈</span><span><b>Multi-device</b><small>Connect your WhatsApp to Sakura</small></span><span class="live">READY</span></div>
+        <div class="server-line"><span class="server-icon">◈</span><span><b>Multi-device</b><small>Connect your WhatsApp to KAVIYA</small></span><span class="live">READY</span></div>
       </div>
       <button class="button primary card-button" id="cardConnect">Choose connection server <span>↗</span></button>
       <div class="card-foot"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg>Never share your pairing code with anyone.</div>
     </aside>
   </section>
   <section class="stats-section">
-    <div class="stats-head"><div><div class="eyebrow">LIVE PLATFORM OVERVIEW</div><h2>SAKURA in numbers</h2></div><p>Statistics refresh automatically</p></div>
+    <div class="stats-head"><div><div class="eyebrow">LIVE PLATFORM OVERVIEW</div><h2>KAVIYA in numbers</h2></div><p>Statistics refresh automatically</p></div>
     <div class="stats-grid">
       <div class="stat-card"><div class="value" id="sOnline">0</div><div class="label">Live users online</div></div>
       <div class="stat-card"><div class="value" id="sUsers">0</div><div class="label">Active users</div></div>
@@ -267,16 +267,16 @@ h1 span{color:#c6a9ff}
   <section class="steps-section">
     <div class="section-heading"><div class="eyebrow">THREE EASY STEPS</div><h2>Ready in a moment.</h2></div>
     <div class="steps-grid">
-      <article class="step-card"><span class="step-number">01</span><h3>Choose a server</h3><p>Select an available Sakura server to open the connection page.</p></article>
+      <article class="step-card"><span class="step-number">01</span><h3>Choose a server</h3><p>Select an available KAVIYA server to open the connection page.</p></article>
       <article class="step-card"><span class="step-number">02</span><h3>Link your device</h3><p>Use a pairing code or QR code to connect your WhatsApp account.</p></article>
-      <article class="step-card"><span class="step-number">03</span><h3>Start using Sakura</h3><p>Explore bot commands and manage your settings from the dashboard.</p></article>
+      <article class="step-card"><span class="step-number">03</span><h3>Start using KAVIYA</h3><p>Explore bot commands and manage your settings from the dashboard.</p></article>
     </div>
   </section>
 </main>
 <footer class="footer">
-  <a class="brand footer-brand" href="/"><span class="brand-mark">桜</span><span>SAKURA<span class="brand-light">-MD</span></span></a>
+  <a class="brand footer-brand" href="/"><span class="brand-mark">K</span><span>KAVIYA<span class="brand-light">-MD</span></span></a>
   <p>Made with <span class="heart">♥</span> for WhatsApp automation.</p>
-  <span class="copyright">© <span id="yr"></span> <span id="fname">SAKURA-MD</span> · All rights reserved</span>
+  <span class="copyright">© <span id="yr"></span> <span id="fname">KAVIYA-MD</span> · All rights reserved</span>
 </footer>
 <button id="music" aria-label="Toggle ambient music"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
 <div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -288,7 +288,7 @@ h1 span{color:#c6a9ff}
 <script>
 const $ = (s) => document.querySelector(s);
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); };
-let CFG = { name: 'SAKURA-MD', servers: [{ name: 'Server 1', url: '/pair' }, { name: 'Server 2', url: '/pair' }], settingsUrl: '', reactUrl: '' };
+let CFG = { name: 'KAVIYA-MD', servers: [{ name: 'Server 1', url: '/pair' }, { name: 'Server 2', url: '/pair' }], settingsUrl: '', reactUrl: '' };
 const configReady = fetch('/api/site-config').then(r => r.json()).then(c => {
   CFG = Object.assign(CFG, c);
   $('#fname').textContent = CFG.name;
