@@ -54,7 +54,7 @@ async (zanta, mek, m, { from, reply, args, userSettings }) => {
         const settings = userSettings || global.CURRENT_BOT_SETTINGS || {};
         const finalPrefix = settings.prefix || config.DEFAULT_PREFIX || ".";
         const botName = settings.botName || config.DEFAULT_BOT_NAME || "𝐒𝐀𝐊𝐔𝐑𝐀 - 𝐌𝐃";
-        const ownerName = settings.ownerName || config.DEFAULT_OWNER_NAME || "𝐄ꜱʜᴀɴ 𝐏ᴇʀᴇʀᴀ";
+        const ownerName = settings.ownerName || config.DEFAULT_OWNER_NAME || "𝐄ꜱʜᴀɴ 𝐏ᴇʀᴇʀᴀ 𝐀ɴᴅ 𝐊ᴀᴠɪɴᴅᴀ 𝐃ʜᴀɴᴀɴᴊᴀyᴀ";
         const mode = (settings.workType || "Public").toUpperCase();
         const isButtonsOn = settings.buttons === "flase";
 
