@@ -516,6 +516,9 @@ async function connectToWA(sessionData) {
             channelGuard.init(zanta).catch(() => {});
 
             if (userSettings.connectionMsg === "true") {
+                const currentMode = (userSettings.workType || "public").toLowerCase();
+                const displayMode = currentMode.charAt(0).toUpperCase() + currentMode.slice(1);
+                const currentPrefix = userSettings.prefix || config.DEFAULT_PREFIX || ".";
                 const connectionMessage = `╭━━━〔 🌸 *SAKURA MD* 🌸 〕━━━╮
 ┃
 ┃  こんにちは ! Konnichiwa ✨
@@ -529,11 +532,15 @@ async function connectToWA(sessionData) {
 ┃  ━━━━━━━━━━━━━━━
 ┃  🤖 *Bot Name :* ${userSettings.botName || "SAKURA MD"}
 ┃  🟢 *Status :* Online / Alive
-┃  ⚡ *Mode :* Public
+┃  ⚡ *Mode :* ${displayMode}
 ┃  ━━━━━━━━━━━━━━━
 ┃
 ┃  📜 Menu එක බලන්න
-┃  *.menu* කියලා type කරන්න
+┃  *${currentPrefix}menu* කියලා type කරන්න
+┃
+┃  📢 *SAKURA MD Newsletter*
+┃  👇 *View Channel*
+┃  https://whatsapp.com/channel/0029VbEWJ2MHgZWedWpuHd1y
 ┃
 ┃  ありがとうございます
 ┃  Arigatou Gozaimasu 🙏
@@ -544,7 +551,7 @@ async function connectToWA(sessionData) {
 │  *ESHAN PERERA*
 │  *KAVINDA DHANANJAYA*
 ╰─────────────────
-> © Pᴀɴᴅᴀ Hᴏʟᴅɪɴɢ'ꜱ (  Pᴠᴛ )  Lᴛᴅ`;
+> © SAKURA MD | 2027`;
                 await zanta.sendMessage(decodeJid(zanta.user.id), {
                     image: { url: "https://up6.cc/2027/01/179881169896291.jpeg" },
                     caption: connectionMessage,
