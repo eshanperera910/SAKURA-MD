@@ -80,6 +80,7 @@ cmd({
 ╰━━━━━━━━━━━━━━━╯
 
 > 🌸 𝐏𝐀𝐍𝐃𝐀 𝐇𝐎𝐋𝐃𝐈𝐍𝐆'𝐒 (𝐏𝐕𝐓) 𝐋𝐓𝐃
+> 🌸 𝐊𝐀𝐕𝐈𝐘𝐀 𝐃𝐄𝐕 </>
 > _Crafted for the SAKURA experience_`;
 
     const sentMsg = await zanta.sendMessage(from, {
