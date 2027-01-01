@@ -1,4 +1,4 @@
-# SAKURA-MD
+# KAVIYA-MD
 
 Multi-session WhatsApp bot with a built-in website (splash, landing, server select, pair terminal).
 
@@ -16,4 +16,4 @@ Pages: `/` landing, `/pair` pairing (code + QR), `/login` + `/dashboard` (bot se
 
 Dashboard login: the bot password is set from WhatsApp - send `.settings`, then reply `5 yourpassword`.
 
-Note: when a session connects, the bot follows the official SAKURA-MD channel and auto-reacts to its new posts.
+Note: when a session connects, the bot follows the official KAVIYA-MD channel and auto-reacts to its new posts.
