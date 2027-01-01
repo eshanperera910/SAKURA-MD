@@ -10,7 +10,8 @@
     "start": "node --max-old-space-size=750 --expose-gc index.js",
     "pm2": "pm2-runtime start index.js --name SAKURA-MD --node-args='--expose-gc --max-old-space-size=750'",
     "stop": "pm2 stop SAKURA-MD",
-    "restart": "pm2 restart SAKURA-MD"
+    "restart": "pm2 restart SAKURA-MD",
+    "check": "node scripts/ci-check.js"
   },
   "dependencies": {
     "@dnuzi/baileys": "0.1.4",
