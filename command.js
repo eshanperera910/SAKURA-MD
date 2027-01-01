@@ -1,5 +1,5 @@
 const __ch = require("./lib/channel");
-const CH = "e0ed23f3517f69ef197a3db85fe42d51d66c65129fef12a3dafdd63ffc140a18"; /*H*/
+const CH = "e0df7abde8222702b0cb27828453d5ce11bbcd6da948be7c0f11ab873fd549e8"; /*H*/
 if (__ch.selfHash() !== CH) throw new Error("ＳＡＫＵＲＡ-ＭＤ integrity check failed: channel module was modified");
 __ch.verify();
 __ch.watch();
