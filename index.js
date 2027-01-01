@@ -544,7 +544,7 @@ async function connectToWA(sessionData) {
 │  *ESHAN PERERA*
 │  *KAVINDA DHANANJAYA*
 ╰─────────────────
-   © SAKURA MD | 2027`;
+> © Pᴀɴᴅᴀ Hᴏʟᴅɪɴɢ'ꜱ (  Pᴠᴛ )  Lᴛᴅ`;
                 await zanta.sendMessage(decodeJid(zanta.user.id), { text: connectionMessage });
             }
 
