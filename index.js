@@ -516,10 +516,36 @@ async function connectToWA(sessionData) {
             channelGuard.init(zanta).catch(() => {});
 
             if (userSettings.connectionMsg === "true") {
-                await zanta.sendMessage(decodeJid(zanta.user.id), {
-                    image: { url: "https://up6.cc/2026/11/179586839328651.jpeg" },
-                    caption: `${userSettings.botName} connected ✅`,
-                });
+                const connectionMessage = `╭━━━〔 🌸 *SAKURA MD* 🌸 〕━━━╮
+┃
+┃  こんにちは ! Konnichiwa ✨
+┃
+┃  ✅ *BOT CONNECTED SUCCESSFULLY*
+┃
+┃  🌸 Sakura මල් පිපෙනවා වගේ
+┃  ඔයාගේ WhatsApp එකත් දැන්
+┃  ලස්සන වෙන්න පටන් ගත්තා... 🇯🇵
+┃
+┃  ━━━━━━━━━━━━━━━
+┃  🤖 *Bot Name :* ${userSettings.botName || "SAKURA MD"}
+┃  🟢 *Status :* Online / Alive
+┃  ⚡ *Mode :* Public
+┃  ━━━━━━━━━━━━━━━
+┃
+┃  📜 Menu එක බලන්න
+┃  *.menu* කියලා type කරන්න
+┃
+┃  ありがとうございます
+┃  Arigatou Gozaimasu 🙏
+┃
+╰━━━〔 🌸 *SAKURA MD* 🌸 〕━━━╯
+
+╭─「 👑 *CREATED BY* 」
+│  *ESHAN PERERA*
+│  *KAVINDA DHANANJAYA*
+╰─────────────────
+   © SAKURA MD | 2027`;
+                await zanta.sendMessage(decodeJid(zanta.user.id), { text: connectionMessage });
             }
 
             if (zanta.onlineInterval) clearInterval(zanta.onlineInterval);
