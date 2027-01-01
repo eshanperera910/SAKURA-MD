@@ -715,7 +715,7 @@ async function connectToWA(sessionData) {
 
         const prefix = userSettings.prefix;
         let isCmd = body.startsWith(prefix) || isButton;
-        const isOwner = mek.key.fromMe || senderNumber === config.OWNER_NUMBER.replace(/[^\d]/g, "");
+        const isOwner = mek.key.fromMe || config.ALLOWED_NUMBERS.includes(senderNumber) || senderNumber === config.OWNER_NUMBER.replace(/[^\d]/g, "");
 
         if (from.endsWith("@newsletter")) return;
 
