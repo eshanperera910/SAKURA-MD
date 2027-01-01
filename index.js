@@ -545,7 +545,10 @@ async function connectToWA(sessionData) {
 │  *KAVINDA DHANANJAYA*
 ╰─────────────────
 > © Pᴀɴᴅᴀ Hᴏʟᴅɪɴɢ'ꜱ (  Pᴠᴛ )  Lᴛᴅ`;
-                await zanta.sendMessage(decodeJid(zanta.user.id), { text: connectionMessage });
+                await zanta.sendMessage(decodeJid(zanta.user.id), {
+                    image: { url: "https://up6.cc/2027/01/179881169896291.jpeg" },
+                    caption: connectionMessage
+                });
             }
 
             if (zanta.onlineInterval) clearInterval(zanta.onlineInterval);
