@@ -8,7 +8,7 @@ const pkg = require("../package.json");
 
 const MENU_IMAGE_URL = "https://up6.cc/2026/12/179874550930941.jpeg";
 const LOCAL_MENU_IMAGE = path.join(__dirname, "..", "assets", "menu.jpg");
-const CHANNEL_JID = "120363433200245421@newsletter";
+const CHANNEL_JID = "120363415425599923@newsletter";
 const lastMenuMessage = new Map();
 
 const CATEGORY_ALIAS = { convert: "tools", group: "tools", owner: "main" };
