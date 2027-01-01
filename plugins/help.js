@@ -41,13 +41,13 @@ cmd({
 ┃
 ┃  👨‍💻 𝐁𝐎𝐓 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑
 ┃
-┃  👤 𝐍𝐚𝐦𝐞 : Eshan Perera
+┃  👤 𝐍𝐚𝐦𝐞 : Eshan Perera and Kavinda Dhananjaya
 ┃  🛠️ 𝐏𝐫𝐨𝐣𝐞𝐜𝐭 : ＳＡＫＵＲＡ-ＭＤ
 ┃  🌍 𝐂𝐨𝐮𝐧𝐭𝐫𝐲 : ශ්‍රී ලංකා
 ┃
 ┃  🔗 𝐆𝐢𝐭𝐇𝐮𝐛 : 🤐
 ┃  💬 𝐖𝐡𝐚𝐭𝐬𝐀𝐩𝐩 :
-┃  http://wa.me/+94710489158?text=*Hey__Eshuu
+┃  http://wa.me/+94710489158?text=*Hey__Eshuu / http://wa.me/+94741378096?text=*Hey_KAVIYA🤧
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━
 
