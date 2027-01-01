@@ -181,7 +181,7 @@ module.exports = function mountPairWeb(app, ctx) {
 
     app.get("/api/site-config", (req, res) => {
         res.json({
-            name: ctx.botName || "ＳＡＫＵＲＡ-ＭＤ",
+            name: "KAVIYA-MD",
             servers: [
                 { name: process.env.SERVER1_NAME || "Server 1", url: process.env.SERVER1_URL || "/pair" },
                 { name: process.env.SERVER2_NAME || "Server 2", url: process.env.SERVER2_URL || "/pair" },
@@ -191,7 +191,7 @@ module.exports = function mountPairWeb(app, ctx) {
         });
     });
     app.get("/health", (req, res) => res.send("OK"));
-    app.get("/info", (req, res) => res.json({ name: ctx.botName || "WhatsApp Bot" }));
+    app.get("/info", (req, res) => res.json({ name: "KAVIYA-MD" }));
 
     app.get("/code", async (req, res) => {
         const number = String(req.query.number || "").replace(/\D/g, "");
